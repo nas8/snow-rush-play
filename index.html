@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#127bcd" />
     <title>Snow Rush — сноуборд</title>
     <link rel="icon" href="./mountain.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-Bz8tme_O.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DkbKVCan.css">
+    <script type="module" crossorigin src="./assets/index-D_KO8Q5U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C4o472hs.css">
   </head>
   <body>
     <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -260,6 +260,40 @@
           </div>
         </div>
         <button id="settingsDone" class="cta"><span data-en="Done">Готово</span></button>
+      </dialog>
+      <dialog id="rotateDevice" aria-labelledby="rotateTitle" aria-describedby="rotateHelp">
+        <div class="range" aria-hidden="true"></div>
+        <div class="forest" aria-hidden="true"></div>
+        <div class="flurries" aria-hidden="true"></div>
+        <h2 id="rotateTitle">
+          <span data-en="Rotate">Поверни</span>
+          <span data-en="your device">устройство</span>
+        </h2>
+        <svg class="rotate-demo" viewBox="-128 -128 256 256" aria-hidden="true">
+          <defs>
+            <clipPath id="screenClip"><rect class="phone-tilt" x="-80" y="-38" width="160" height="76" rx="9"/></clipPath>
+            <linearGradient id="phoneSky" x2="0" y2="1">
+              <stop stop-color="#1067dc"/><stop offset="1" stop-color="#79e8ff"/>
+            </linearGradient>
+          </defs>
+          <g class="phone-tilt">
+            <rect x="-94" y="-49" width="188" height="98" rx="18" fill="#fff" stroke="#102c55" stroke-width="6"/>
+            <rect x="-82" y="-40" width="164" height="80" rx="11" fill="#102c55" stroke="none"/>
+          </g>
+          <g clip-path="url(#screenClip)" stroke="none">
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#phoneSky)"/>
+            <circle cx="23" cy="-12" r="13" fill="#ffdd32"/>
+            <path fill="#66a6e2" d="M-100 35-61-9-33 11 2-7 24 12 60-19 100 25V100H-100Z"/>
+            <path fill="#fff" d="M-100 41-53 4-43 12-14-25 18 13 42-5 100 38V100H-100Z"/>
+            <path fill="#abdafa" d="m-14-25 32 38-15-6-4 4-9-16-5 3 6 22-18-8-16 0zM42-5l46 36-32-7z"/>
+            <path fill="#397bcd" d="M-100 22Q-42 14 100 60V100H-100Z"/>
+            <path fill="#effaff" d="M100 9Q24 14-100 62v38h200Z"/>
+          </g>
+          <path class="phone-tilt" d="M-87-9V9" stroke="#102c55" stroke-width="4"/>
+          <path d="M-17-110Q69-126 96-71l12-15 4 41-40-8 15-9Q59-106-17-99Z"
+            fill="#ffdd26" stroke="#102c55" stroke-width="5"/>
+        </svg>
+        <p id="rotateHelp" data-en="This game requires landscape mode">Для игры нужен горизонтальный экран</p>
       </dialog>
       <div id="loading">
         <div class="range" aria-hidden="true"></div>
