@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#127bcd" />
+    <title>Snow Rush — сноуборд</title>
+    <link rel="icon" href="./mountain.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-B0DfGu6o.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6NpdCsC.css">
+  </head>
+  <body>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-coin" viewBox="0 0 32 32" stroke="none">
+          <circle cx="16" cy="17" r="15" fill="#c65a04" />
+          <circle cx="16" cy="15" r="14.8" fill="#ffdf29" />
+          <circle cx="16" cy="15.3" r="11.35" fill="#f58903" />
+          <circle cx="16" cy="16.5" r="10.5" fill="#ffb309" />
+          <path
+            d="M16 6.3l2.8 5.7 6.3.92-4.55 4.45 1.07 6.25L16 20.7l-5.62 2.92 1.07-6.25-4.55-4.45 6.3-.92Z"
+            fill="#fff692"
+          />
+          <path d="M5 10Q8 3 16 2" stroke="#fffbd7" stroke-width="2.2" />
+        </symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+          <path d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+        </symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+          <path d="m16 9 6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5" /></symbol>
+        <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m5 3 15 9-15 9Z" fill="currentColor" /></symbol>
+        <symbol id="i-again" viewBox="0 0 24 24">
+          <path d="M4 10a8.3 8.3 0 1 1 1 6M4 4v6h6" stroke-width="3.3" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v11h5v-6h4v6h5V10" /></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" stroke-width="3.6" /></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24">
+          <path d="M3 12h18m-8-8 8 8-8 8" stroke-width="3.6" />
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+          <path d="M12 19V3m-7 7 7-7 7 7M4 22h16" stroke-width="3" />
+        </symbol>
+        <symbol id="i-cup" viewBox="0 0 24 24">
+          <path d="M6 4H2c0 5 2 8 6 8M18 4h4c0 5-2 8-6 8M12 14v6M7 21h10" stroke-width="2.4" />
+          <path d="M6 2h12v5c0 5-3 8-6 8s-6-3-6-8Z" fill="currentColor" />
+          <path
+            d="m12 4.2 1.1 2.2 2.5.4-1.8 1.7.4 2.5L12 9.8 9.8 11l.4-2.5-1.8-1.7 2.5-.4Z"
+            fill="#d98210"
+            stroke="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="stage" data-mode="loading">
+      <canvas id="world" aria-label="Горный склон"></canvas>
+      <div class="vignette"></div>
+      <svg id="shout" viewBox="0 0 310 122" role="img" aria-label="GO, GO, GO!!!" lang="en" hidden>
+        <path
+          d="M27 10 279 5Q302 4 297 24L284 72Q281 85 267 85L118 89 68 113 76 90 21 91Q5 91 9 73L18 23Q20 11 27 10Z"
+          fill="white"
+          stroke="#102c55"
+          stroke-width="8"
+        />
+        <path
+          d="M16 68 24 78 88 77 80 101 114 76 271 73 284 63 281 72Q279 81 266 81L117 85 75 105 82 86 21 87Q10 86 13 74Z"
+          fill="#c6e5ff"
+        />
+        <text x="30" y="64" textLength="64" lengthAdjust="spacingAndGlyphs">GO,</text>
+        <text x="105" y="63" textLength="64" lengthAdjust="spacingAndGlyphs">GO,</text>
+        <text x="181" y="62" textLength="91" lengthAdjust="spacingAndGlyphs">GO!!!</text>
+      </svg>
+      <div id="cinema">
+        <div id="warning">
+          <svg viewBox="0 0 32 30" aria-hidden="true">
+            <path d="M14 4Q16 1 18 4L30 25Q31 28 28 28H4Q1 28 2 25Z" fill="#ffdb24" stroke="#102c55" />
+            <path d="M16 11v6m0 5v.1" stroke="#102c55" stroke-width="3.7" />
+          </svg>
+          Лавина!
+        </div>
+        <button id="skip">
+          Пропустить
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7-7 7m8-14 7 7-7 7" /></svg>
+        </button>
+      </div>
+      <header>
+        <div class="totals">
+          <div class="badge">
+            <svg class="cup"><use href="#i-cup" /></svg>
+            <div>
+              Рекорд <strong><span id="best">0</span> м</strong>
+            </div>
+          </div>
+          <div class="badge" id="wallet">
+            <svg class="coin"><use href="#i-coin" /></svg>
+            <div><span id="coinLabel">Всего</span><strong id="coins">0</strong></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="sound" class="icon" aria-label="Выключить звук">
+            <svg><use href="#i-sound" /></svg>
+          </button>
+          <button id="expand" class="icon" aria-label="На весь экран">
+            <svg><use href="#i-expand" /></svg>
+          </button>
+          <button id="pause" class="icon" aria-label="Пауза">
+            <svg><use href="#i-pause" /></svg>
+          </button>
+        </div>
+      </header>
+      <section id="home">
+        <h1 aria-label="Snow Rush">
+          <svg class="peak" viewBox="0 0 320 66" fill="none" stroke="none">
+            <path fill="#102c55" d="M0 64 68 45l39-27 21 9 45-27 44 31 24-10 39 28 40 15Z" />
+            <path
+              fill="white"
+              d="m37 58 34-9 37-22 16 7-27 15 11-13-26 16ZM99 59l74-50 47 35-30-13 6 12-23-20-10 13-7-3-14 16-2-9ZM214 36l25-8 27 21 32 11-45-7-13-17-1 10-10-6Z"
+            />
+          </svg>
+          <span class="line" data-text="SNOW">SNOW</span>
+          <span class="line hot" data-text="RUSH">RUSH</span>
+        </h1>
+        <button id="start" class="cta">
+          <span
+            ><svg><use href="#i-play" /></svg>Играть</span
+          >
+        </button>
+      </section>
+      <div class="help">
+        <div>
+          <kbd
+            ><svg><use href="#i-left" /></svg></kbd
+          ><kbd
+            ><svg><use href="#i-right" /></svg></kbd
+          >Поворот
+        </div>
+        <div>
+          <kbd class="keyboard">Пробел</kbd
+          ><kbd class="tap"
+            ><svg><use href="#i-up" /></svg></kbd
+          >Прыжок
+        </div>
+      </div>
+      <div id="distance"><span id="meters">0</span><em> м</em></div>
+      <div id="touch">
+        <div class="directions">
+          <button id="left" class="pad" aria-label="Влево">
+            <svg><use href="#i-left" /></svg>
+          </button>
+          <button id="right" class="pad" aria-label="Вправо">
+            <svg><use href="#i-right" /></svg>
+          </button>
+        </div>
+        <button id="jump" class="pad" aria-label="Прыжок">
+          <svg><use href="#i-up" /></svg>
+        </button>
+      </div>
+      <div class="overlay">
+        <section class="panel">
+          <h2 id="caption">Пауза</h2>
+          <div class="score"><span id="result">0</span> м</div>
+          <div class="summary">
+            <svg class="cup"><use href="#i-cup" /></svg><span id="outcome"></span>
+          </div>
+          <div class="summary earnings">
+            <svg class="coin"><use href="#i-coin" /></svg>
+            <span>За заезд <strong id="earned">+0</strong></span>
+            <span>Всего <strong id="balance">0</strong></span>
+          </div>
+          <button id="action" class="cta">
+            <span
+              ><svg><use href="#i-play" /></svg><b>Продолжить</b></span
+            >
+          </button>
+          <div class="secondary">
+            <button id="mainMenu">
+              <svg><use href="#i-home" /></svg>В меню
+            </button>
+            <button id="restart">
+              <svg><use href="#i-again" /></svg>Заново
+            </button>
+          </div>
+        </section>
+      </div>
+      <div id="loading">
+        <div class="range" aria-hidden="true"></div>
+        <div class="forest" aria-hidden="true"></div>
+        <div class="cable" aria-hidden="true"><div class="gondola"></div></div>
+        <div class="flurries" aria-hidden="true"></div>
+        <div class="load-status">
+          <div
+            id="progress"
+            role="progressbar"
+            aria-label="Загрузка игры"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+          ></div>
+          <p id="message" role="status">Готовим склон…</p>
+          <button id="reload" hidden>Повторить</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
