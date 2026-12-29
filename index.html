@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#127bcd" />
     <title>Snow Rush — сноуборд</title>
     <link rel="icon" href="./mountain.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-D_KO8Q5U.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C4o472hs.css">
+    <script type="module" crossorigin src="./assets/index-x8q0s-Y_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_F1A_lS.css">
   </head>
   <body>
     <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -60,6 +60,16 @@
           <path d="m12 9 1.55 3.2 3.55.55-2.55 2.5.6 3.5L12 17.1l-3.15 1.65.6-3.5-2.55-2.5 3.55-.55Z" fill="#1561b9" stroke="none"/>
         </symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="4"/></symbol>
+        <symbol id="i-medal" viewBox="0 0 40 44" stroke="none">
+          <path fill="#c32944" d="M10 22 3 42l9-3 5 5 5-19 4 19 5-6 7 3-8-20Z"/>
+          <path fill="#ff5864" d="M12 24 7 39l5-3 3 3 4-13 6 13 5-4 4 2-6-15Z"/>
+          <circle cx="20" cy="19" r="17" fill="#c96d06"/>
+          <circle cx="20" cy="17" r="17" fill="#fff3a1"/>
+          <circle cx="20" cy="18" r="16" fill="#ffbf13"/>
+          <circle cx="20" cy="18" r="12.5" fill="#ec8503"/>
+          <path fill="#ffdd27" d="m20 9 2.9 5.9 6.6.9-4.8 4.7 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.7 6.6-.9Z"/>
+          <path fill="#fff7bc" d="M10.5 15.8 17.1 15 20 9l2.9 5.9 6.6.9-14.2 4.7Z"/>
+        </symbol>
         <symbol id="i-right" viewBox="0 0 24 24">
           <path d="M3 12h18m-8-8 8 8-8 8" stroke-width="3.6" />
         </symbol>
@@ -102,6 +112,9 @@
           </div>
         </div>
         <div class="actions">
+          <button id="achievementsOpen" class="icon" aria-haspopup="dialog" aria-label="Достижения" data-en-label="Achievements">
+            <svg><use href="#i-medal"/></svg><span hidden id="achievementCount"></span>
+          </button>
           <button id="settingsOpen" class="icon" aria-haspopup="dialog" aria-label="Настройки" data-en-label="Settings">
             <svg><use href="#i-gear"/></svg>
           </button>
@@ -184,6 +197,31 @@
         </div>
       </div>
       <div id="distance"><span id="meters">0</span><em data-en=" m"> м</em></div>
+      <section id="tutorial" hidden aria-label="Обучение" data-en-label="Tutorial">
+        <button id="skipTutorial"><span data-en="Skip">Пропустить</span><svg><use href="#i-right"/></svg></button>
+        <div class="lesson" role="status" aria-live="polite">
+          <div class="lesson-keys" aria-hidden="true">
+            <kbd><svg><use href="#i-left"/></svg></kbd>
+            <kbd><svg><use href="#i-right"/></svg></kbd>
+            <kbd><span data-en="Space">Пробел</span></kbd>
+          </div>
+          <div>
+            <div class="lesson-text"></div>
+            <div class="lesson-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <svg class="lesson-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </div>
+        <div class="lesson-gesture" aria-hidden="true">
+          <svg class="swipe-path" viewBox="0 0 40 90">
+            <path d="M20 85V9M5 24 20 9l15 15" stroke="#102c55" stroke-width="11"/>
+            <path d="M20 85V9M5 24 20 9l15 15" stroke="#ffdf28" stroke-width="6"/>
+          </svg>
+          <svg class="finger" viewBox="0 0 64 72">
+            <path fill="white" stroke="#102c55" stroke-width="4" d="M20 38V10a5.5 5.5 0 0 1 11 0v18a5.5 5.5 0 0 1 11 0v3a5 5 0 0 1 10 1v4a4.5 4.5 0 0 1 9 1v9c0 12-6 15-7 21H26c-2-9-11-12-20-24-5-7 1-13 7-9l7 6Z"/>
+            <path stroke="#102c55" d="M31 26v9m11-6v8m10-4v7"/>
+          </svg>
+        </div>
+      </section>
       <div id="boosters">
         <div id="shield" role="meter" aria-label="Щит" data-en-label="Shield" hidden>
           <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cpath%20fill='%23075495'%20d='M32%202%2060%2012%2056%2039%2047%2052%2032%2063%2017%2052%208%2039%204%2012Z'/%3e%3cpath%20fill='%23c6faff'%20d='M32%201%2060%2011%2056%2037%2047%2049%2032%2060%2017%2049%208%2037%204%2011Z'/%3e%3cpath%20fill='%23fff'%20d='m4%2011%2028-10%2028%2010-7%205-21-8-21%208Z'/%3e%3cpath%20fill='%2365c8ff'%20d='m32%2060%2015-11%209-12%204-26-8%205-4%2019Z'/%3e%3cpath%20fill='%232fbcfa'%20d='m11%2016%2021-9%2021%209-4%2020-7%2010-10%208-10-8-7-10Z'/%3e%3cpath%20fill='%2306e1ff'%20d='M11%2016%2032%207%2026%2026%2015%2036Z'/%3e%3cpath%20fill='%2399ffff'%20d='m11%2016%2021-9-6%2019Z'/%3e%3cpath%20fill='%23038feb'%20d='M32%207%2053%2016%2037%2026%2032%2054Z'/%3e%3cpath%20fill='%230352bb'%20d='M53%2016%2049%2036%2042%2046%2032%2054%2037%2026Z'/%3e%3cpath%20fill='%231874d4'%20d='M15%2036%2026%2026%2032%2054%2022%2046Z'/%3e%3cpath%20fill='%235cfaff'%20d='m32%207%205%2019-5%2028-6-28Z'/%3e%3cpath%20fill='%23fff'%20d='M16%205%2018%2014%2026%2016%2018%2018%2016%2026%2014%2018%206%2016%2014%2014Z'/%3e%3c/svg%3e" alt="" />
@@ -234,6 +272,22 @@
           </div>
         </section>
       </div>
+      <dialog id="achievements" aria-labelledby="achievementTitle">
+        <div class="goal-head">
+          <h2 id="achievementTitle" data-en="Achievements">Достижения</h2>
+          <div class="goal-wallet"><svg class="coin"><use href="#i-coin"/></svg><span id="goalBalance" aria-live="polite"></span></div>
+          <button id="achievementsClose" class="icon" aria-label="Закрыть" data-en-label="Close">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="3.5"/></svg>
+          </button>
+        </div>
+        <div class="goal-tabs" role="group" aria-label="Период" data-en-label="Period">
+          <button id="dailyGoals"><span data-en="Daily">На сегодня</span></button>
+          <button id="lifetimeGoals"><span data-en="All time">За всё время</span></button>
+        </div>
+        <div id="goalStatus"></div>
+        <button id="dayMilestone" hidden></button>
+        <div id="goalList" tabindex="0"></div>
+      </dialog>
       <dialog id="settings" aria-labelledby="settingsTitle">
         <div class="settings-head">
           <button id="settingsMute" class="icon" aria-label="Выключить звук"><svg><use href="#i-sound"/></svg></button>
