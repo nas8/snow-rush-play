@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#127bcd" />
     <title>Snow Rush — сноуборд</title>
     <link rel="icon" href="./mountain.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-x8q0s-Y_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C_F1A_lS.css">
+    <script type="module" crossorigin src="./assets/index-CEnd9FTi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DN70dOAS.css">
   </head>
   <body>
     <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -78,20 +78,20 @@
     <main id="stage" data-mode="loading">
       <canvas id="world" aria-label="Горный склон" data-en-label="Mountain slope"></canvas>
       <div class="vignette"></div>
-      <svg id="shout" viewBox="0 0 310 122" role="img" aria-label="GO, GO, GO!!!" lang="en" hidden>
+      <svg id="shout" viewBox="0 0 144 122" role="img" aria-label="!!!" hidden>
         <path
-          d="M27 10 279 5Q302 4 297 24L284 72Q281 85 267 85L118 89 68 113 76 90 21 91Q5 91 9 73L18 23Q20 11 27 10Z"
+          d="M29 10 121 6Q140 5 136 24L126 72Q123 85 109 85L72 87 32 113 40 89 21 90Q5 91 9 73L18 23Q20 11 29 10Z"
           fill="white"
           stroke="#102c55"
           stroke-width="8"
         />
         <path
-          d="M16 68 24 78 88 77 80 101 114 76 271 73 284 63 281 72Q279 81 266 81L117 85 75 105 82 86 21 87Q10 86 13 74Z"
+          d="M14 68 24 77 52 76 44 99 68 75 111 73 124 63 122 72Q120 81 109 81L71 83 39 104 46 85 21 86Q10 86 13 74Z"
           fill="#c6e5ff"
         />
-        <text x="28" y="62" textLength="67" lengthAdjust="spacingAndGlyphs">GO,</text>
-        <text x="104" y="61" textLength="67" lengthAdjust="spacingAndGlyphs">GO,</text>
-        <text x="180" y="60" textLength="94" lengthAdjust="spacingAndGlyphs">GO!!!</text>
+        <text x="46" y="67">!</text>
+        <text x="71" y="66">!</text>
+        <text x="96" y="65">!</text>
       </svg>
       <div id="cinema">
         <button id="skip">
@@ -351,9 +351,6 @@
       </dialog>
       <div id="loading">
         <div class="range" aria-hidden="true"></div>
-        <div class="forest" aria-hidden="true"></div>
-        <div class="cable" aria-hidden="true"><div class="gondola"></div></div>
-        <div class="flurries" aria-hidden="true"></div>
         <div class="load-status">
           <div
             id="progress"
@@ -363,7 +360,7 @@
             aria-valuemax="5"
             aria-valuenow="0"
           ></div>
-          <p id="message" role="status"><span data-en="Preparing the slope…">Готовим склон…</span></p>
+          <p id="message" role="status"></p>
           <button id="reload" hidden><span data-en="Retry">Повторить</span></button>
         </div>
       </div>
