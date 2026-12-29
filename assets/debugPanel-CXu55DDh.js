@@ -1,0 +1,12 @@
+import{g as e,i}from"./settings-B-ayy5zm.js";function n(n,r,t,a){let o=document.createElement(`aside`);o.id=`debugPanel`,o.innerHTML=`
+    <button type="button" aria-expanded="false" aria-controls="debugTools" aria-keyshortcuts="F2">DEV</button>
+    <form id="debugTools" hidden>
+      <label><input type="checkbox" id="godMode"><span></span></label>
+      <label><input type="checkbox" id="debugNextTutorial"><span></span></label>
+      <label for="debugCoins"></label>
+      <div>
+        <input id="debugCoins" type="number" inputmode="numeric" min="0" max="${2**53-1}" step="1" required>
+        <button type="submit"></button>
+      </div>
+      <button type="button" id="debugResetProgress"></button>
+    </form>`;let s=o.querySelector(`button`),c=o.querySelector(`form`),l=c.querySelector(`#godMode`),u=c.querySelector(`#debugNextTutorial`),d=c.querySelector(`#debugCoins`),f=c.querySelector(`#debugResetProgress`);function p(e){s.setAttribute(`aria-expanded`,String(e)),c.hidden=!e,e&&(l.nextElementSibling.textContent=i(`Режим бога`,`God mode`),u.nextElementSibling.textContent=i(`Обучение в следующем заезде`,`Tutorial on next run`),u.checked=r.pending,c.querySelector(`label[for]`).textContent=i(`Баланс монет`,`Coin balance`),c.querySelector(`button[type=submit]`).textContent=i(`Задать`,`Set`),f.textContent=i(`Сбросить прогресс`,`Reset progress`),d.valueAsNumber=n.coins)}document.body.append(o),s.onclick=()=>{p(!!c.hidden),s.blur()},l.onchange=()=>{e.godMode=l.checked,s.classList.toggle(`active`,l.checked),l.blur()},u.onchange=()=>{r.pending=u.checked,u.blur()},c.onsubmit=e=>{e.preventDefault(),n.setDebugCoins(d.valueAsNumber),t(),p(!1)},f.onclick=()=>{let e=i(`Удалить монеты, покупки, рекорд и прогресс испытаний на этом устройстве? Игра вернётся в меню. Отменить сброс нельзя.`,`Clear coins, purchases, best distance and challenge progress on this device? The game will return to the menu. This cannot be undone.`);window.confirm(e)&&(p(!1),a())},document.addEventListener(`pointerdown`,e=>{!c.hidden&&!o.contains(e.target)&&p(!1)}),document.addEventListener(`keydown`,e=>{document.querySelector(`dialog[open]`)||(e.code===`F2`||e.code===`Escape`&&!c.hidden?(e.preventDefault(),e.stopPropagation(),e.repeat||p(!!c.hidden)):o.contains(e.target)?e.stopPropagation():!c.hidden&&[`Enter`,`Space`,`KeyR`].includes(e.code)&&p(!1))})}export{n as mountDebugPanel};

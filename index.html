@@ -7,10 +7,11 @@
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
     <meta name="theme-color" content="#127bcd" />
-    <title>Snow Rush — сноуборд</title>
+    <title>Snow Ride — сноуборд</title>
     <link rel="icon" href="./mountain.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-CEnd9FTi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DN70dOAS.css">
+    <script type="module" crossorigin src="./assets/index-CKqarBI7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/settings-B-ayy5zm.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CJRzbmdL.css">
   </head>
   <body>
     <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -103,7 +104,7 @@
         <div class="totals">
           <button id="shopBack" aria-label="Назад в меню" data-en-label="Back to menu" class="icon"><svg><use href="#i-left" /></svg></button>
           <div class="badge">
-            <img class="cup" src="./assets/trophy-CMhbaO7b.png" alt="Рекорд" data-en-alt="Best distance" />
+            <img class="cup" src="./assets/trophy-De3c19hX.webp" alt="Рекорд" data-en-alt="Best distance" />
             <strong><span id="best">0</span> <span data-en="m">м</span></strong>
           </div>
           <div class="badge" id="wallet" role="group">
@@ -112,7 +113,7 @@
           </div>
         </div>
         <div class="actions">
-          <button id="achievementsOpen" class="icon" aria-haspopup="dialog" aria-label="Достижения" data-en-label="Achievements">
+          <button id="achievementsOpen" class="icon" aria-haspopup="dialog" aria-label="Испытания" data-en-label="Challenges">
             <svg><use href="#i-medal"/></svg><span hidden id="achievementCount"></span>
           </button>
           <button id="settingsOpen" class="icon" aria-haspopup="dialog" aria-label="Настройки" data-en-label="Settings">
@@ -121,13 +122,14 @@
           <button id="expand" class="icon" aria-label="На весь экран">
             <svg><use href="#i-expand" /></svg>
           </button>
-          <button id="pause" class="icon" aria-label="Пауза" data-en-label="Pause">
+          <button id="pause" class="icon" aria-label="Пауза" data-en-label="Pause" aria-keyshortcuts="P Escape">
             <svg><use href="#i-pause" /></svg>
+            <kbd class="keyboard" aria-hidden="true">[ P ]</kbd>
           </button>
         </div>
       </header>
       <section id="home">
-        <h1 aria-label="Snow Rush">
+        <h1 aria-label="Snow Ride">
           <svg class="peak" viewBox="0 0 320 66" fill="none" stroke="none">
             <path fill="#102c55" d="M0 64 68 45l39-27 21 9 45-27 44 31 24-10 39 28 40 15Z" />
             <path
@@ -136,7 +138,7 @@
             />
           </svg>
           <span class="line" data-text="SNOW">SNOW</span>
-          <span class="line hot" data-text="RUSH">RUSH</span>
+          <span class="line hot" data-text="RIDE">RIDE</span>
         </h1>
         <button id="start" class="cta">
           <span
@@ -166,7 +168,11 @@
         </div>
       </section>
       <button id="rotateSkin" class="icon" aria-label="Повернуть модель" data-en-label="Rotate model">
-        <svg viewBox="0 0 32 32"><path d="M9 10C-2 12 0 23 16 23s18-11 7-13M7 17l-5-5 5-6"/><path d="M12 5l8 0v12h-8z" fill="currentColor" stroke="none" transform="rotate(26 16 11)"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" stroke="none"
+            d="M16 1 24 5 16 9 8 5Z M7 7 15 11V20L7 16Z M25 7 17 11V20L25 16Z" />
+          <path d="M4.5 16Q-2 22 8 25 M27.5 16C34 22 27 26 14 26 M18 22 14 26 18 30" />
+        </svg>
       </button>
       <div class="help keyboard">
         <div>
@@ -196,14 +202,15 @@
           <span><b data-en="Jump">Прыжок</b><span data-en="Swipe up">Свайп вверх</span></span>
         </div>
       </div>
-      <div id="distance"><span id="meters">0</span><em data-en=" m"> м</em></div>
       <section id="tutorial" hidden aria-label="Обучение" data-en-label="Tutorial">
         <button id="skipTutorial"><span data-en="Skip">Пропустить</span><svg><use href="#i-right"/></svg></button>
         <div class="lesson" role="status" aria-live="polite">
           <div class="lesson-keys" aria-hidden="true">
-            <kbd><svg><use href="#i-left"/></svg></kbd>
-            <kbd><svg><use href="#i-right"/></svg></kbd>
-            <kbd><span data-en="Space">Пробел</span></kbd>
+            <kbd class="key-space" data-code="Space"><span data-en="Space">Пробел</span></kbd>
+            <kbd class="key-up" data-code="ArrowUp"><svg><use href="#i-right"/></svg></kbd>
+            <kbd class="key-left" data-code="ArrowLeft"><svg><use href="#i-left"/></svg></kbd>
+            <kbd class="key-down"><svg><use href="#i-right"/></svg></kbd>
+            <kbd class="key-right" data-code="ArrowRight"><svg><use href="#i-right"/></svg></kbd>
           </div>
           <div>
             <div class="lesson-text"></div>
@@ -222,27 +229,30 @@
           </svg>
         </div>
       </section>
-      <div id="boosters">
-        <div id="shield" role="meter" aria-label="Щит" data-en-label="Shield" hidden>
-          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cpath%20fill='%23075495'%20d='M32%202%2060%2012%2056%2039%2047%2052%2032%2063%2017%2052%208%2039%204%2012Z'/%3e%3cpath%20fill='%23c6faff'%20d='M32%201%2060%2011%2056%2037%2047%2049%2032%2060%2017%2049%208%2037%204%2011Z'/%3e%3cpath%20fill='%23fff'%20d='m4%2011%2028-10%2028%2010-7%205-21-8-21%208Z'/%3e%3cpath%20fill='%2365c8ff'%20d='m32%2060%2015-11%209-12%204-26-8%205-4%2019Z'/%3e%3cpath%20fill='%232fbcfa'%20d='m11%2016%2021-9%2021%209-4%2020-7%2010-10%208-10-8-7-10Z'/%3e%3cpath%20fill='%2306e1ff'%20d='M11%2016%2032%207%2026%2026%2015%2036Z'/%3e%3cpath%20fill='%2399ffff'%20d='m11%2016%2021-9-6%2019Z'/%3e%3cpath%20fill='%23038feb'%20d='M32%207%2053%2016%2037%2026%2032%2054Z'/%3e%3cpath%20fill='%230352bb'%20d='M53%2016%2049%2036%2042%2046%2032%2054%2037%2026Z'/%3e%3cpath%20fill='%231874d4'%20d='M15%2036%2026%2026%2032%2054%2022%2046Z'/%3e%3cpath%20fill='%235cfaff'%20d='m32%207%205%2019-5%2028-6-28Z'/%3e%3cpath%20fill='%23fff'%20d='M16%205%2018%2014%2026%2016%2018%2018%2016%2026%2014%2018%206%2016%2014%2014Z'/%3e%3c/svg%3e" alt="" />
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="20" />
-            <circle cx="24" cy="24" r="20" pathLength="100" />
-          </svg>
-        </div>
-        <div id="magnet" role="meter" aria-label="Магнит" data-en-label="Magnet" hidden>
-          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3e%3cg%20transform='rotate(25%2020%2020)'%3e%3cpath%20d='M5%205h10v16a5%205%200%200%200%2010%200V5h10v16a15%2015%200%200%201-30%200Z'%20fill='%23ab1e2e'/%3e%3cpath%20d='M5%205h8v16a7%207%200%200%200%2014%200V5h8v14a15%2015%200%200%201-30%200Z'%20fill='%23ff4246'/%3e%3cpath%20d='M7%2016v5q0%206%205%209'%20fill='none'%20stroke='%23ff9e87'%20stroke-width='2'%20stroke-linecap='round'/%3e%3cpath%20d='M5%205h10v7H5zm20%200h10v7H25z'%20fill='%23fff'/%3e%3cpath%20d='M12%205h3v7h-3zm20%200h3v7h-3z'%20fill='%238bb4dc'/%3e%3cpath%20d='M5%2012h10v2.5H5zm20%200h10v2.5H25z'%20fill='%23ffda38'/%3e%3c/g%3e%3c/svg%3e" alt="" />
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="20" />
-            <circle cx="24" cy="24" r="20" pathLength="100" />
-          </svg>
-        </div>
-        <div id="double" role="meter" aria-label="Двойные монеты" data-en-label="Double coins" hidden>
-          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3e%3ccircle%20cx='20'%20cy='21'%20r='19'%20fill='%23c65a04'/%3e%3ccircle%20cx='20'%20cy='19'%20r='19'%20fill='%23ffed63'/%3e%3ccircle%20cx='20'%20cy='19'%20r='16'%20fill='%23ec8905'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15'%20fill='%23ffd433'/%3e%3cpath%20d='M5%2011Q10%203%2019%202'%20fill='none'%20stroke='%23fffeda'%20stroke-width='2.5'%20stroke-linecap='round'/%3e%3cpath%20d='M7%2017%2010%2014%2013%2017%2016%2014%2019%2017%2016%2020%2019%2023%2016%2026%2013%2023%2010%2026%207%2023%2010%2020Z%20M20%2015%2023%2012%2029%2012%2032%2015%2032%2019%2026%2024%2032%2024%2032%2028%2020%2028%2020%2024%2027%2018%2027%2016%2024%2016%2023%2018Z'%20fill='%23102e58'/%3e%3c/svg%3e" alt="" />
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="20" />
-            <circle cx="24" cy="24" r="20" pathLength="100" />
-          </svg>
+      <div id="runStats">
+        <div id="distance"><span id="meters">0</span><em data-en=" m"> м</em></div>
+        <div id="boosters">
+          <div id="shield" role="meter" aria-label="Щит" data-en-label="Shield" hidden>
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cpath%20fill='%23075495'%20d='M32%202%2060%2012%2056%2039%2047%2052%2032%2063%2017%2052%208%2039%204%2012Z'/%3e%3cpath%20fill='%23c6faff'%20d='M32%201%2060%2011%2056%2037%2047%2049%2032%2060%2017%2049%208%2037%204%2011Z'/%3e%3cpath%20fill='%23fff'%20d='m4%2011%2028-10%2028%2010-7%205-21-8-21%208Z'/%3e%3cpath%20fill='%2365c8ff'%20d='m32%2060%2015-11%209-12%204-26-8%205-4%2019Z'/%3e%3cpath%20fill='%232fbcfa'%20d='m11%2016%2021-9%2021%209-4%2020-7%2010-10%208-10-8-7-10Z'/%3e%3cpath%20fill='%2306e1ff'%20d='M11%2016%2032%207%2026%2026%2015%2036Z'/%3e%3cpath%20fill='%2399ffff'%20d='m11%2016%2021-9-6%2019Z'/%3e%3cpath%20fill='%23038feb'%20d='M32%207%2053%2016%2037%2026%2032%2054Z'/%3e%3cpath%20fill='%230352bb'%20d='M53%2016%2049%2036%2042%2046%2032%2054%2037%2026Z'/%3e%3cpath%20fill='%231874d4'%20d='M15%2036%2026%2026%2032%2054%2022%2046Z'/%3e%3cpath%20fill='%235cfaff'%20d='m32%207%205%2019-5%2028-6-28Z'/%3e%3cpath%20fill='%23fff'%20d='M16%205%2018%2014%2026%2016%2018%2018%2016%2026%2014%2018%206%2016%2014%2014Z'/%3e%3c/svg%3e" alt="" />
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" />
+              <circle cx="24" cy="24" r="20" pathLength="100" />
+            </svg>
+          </div>
+          <div id="magnet" role="meter" aria-label="Магнит" data-en-label="Magnet" hidden>
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3e%3cg%20transform='rotate(25%2020%2020)'%3e%3cpath%20d='M5%205h10v16a5%205%200%200%200%2010%200V5h10v16a15%2015%200%200%201-30%200Z'%20fill='%23ab1e2e'/%3e%3cpath%20d='M5%205h8v16a7%207%200%200%200%2014%200V5h8v14a15%2015%200%200%201-30%200Z'%20fill='%23ff4246'/%3e%3cpath%20d='M7%2016v5q0%206%205%209'%20fill='none'%20stroke='%23ff9e87'%20stroke-width='2'%20stroke-linecap='round'/%3e%3cpath%20d='M5%205h10v7H5zm20%200h10v7H25z'%20fill='%23fff'/%3e%3cpath%20d='M12%205h3v7h-3zm20%200h3v7h-3z'%20fill='%238bb4dc'/%3e%3cpath%20d='M5%2012h10v2.5H5zm20%200h10v2.5H25z'%20fill='%23ffda38'/%3e%3c/g%3e%3c/svg%3e" alt="" />
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" />
+              <circle cx="24" cy="24" r="20" pathLength="100" />
+            </svg>
+          </div>
+          <div id="double" role="meter" aria-label="Двойные монеты" data-en-label="Double coins" hidden>
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3e%3ccircle%20cx='20'%20cy='21'%20r='19'%20fill='%23c65a04'/%3e%3ccircle%20cx='20'%20cy='19'%20r='19'%20fill='%23ffed63'/%3e%3ccircle%20cx='20'%20cy='19'%20r='16'%20fill='%23ec8905'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15'%20fill='%23ffd433'/%3e%3cpath%20d='M5%2011Q10%203%2019%202'%20fill='none'%20stroke='%23fffeda'%20stroke-width='2.5'%20stroke-linecap='round'/%3e%3cpath%20d='M7%2017%2010%2014%2013%2017%2016%2014%2019%2017%2016%2020%2019%2023%2016%2026%2013%2023%2010%2026%207%2023%2010%2020Z%20M20%2015%2023%2012%2029%2012%2032%2015%2032%2019%2026%2024%2032%2024%2032%2028%2020%2028%2020%2024%2027%2018%2027%2016%2024%2016%2023%2018Z'%20fill='%23102e58'/%3e%3c/svg%3e" alt="" />
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" />
+              <circle cx="24" cy="24" r="20" pathLength="100" />
+            </svg>
+          </div>
         </div>
       </div>
       <div class="overlay">
@@ -250,11 +260,13 @@
           <h2 id="caption">Пауза</h2>
           <div class="score"><span id="result">0</span> <span data-en="m">м</span></div>
           <div class="summary">
-            <img class="cup" src="./assets/trophy-CMhbaO7b.png" alt="Рекорд" data-en-alt="Best distance" /><span id="outcome"></span>
+            <img class="cup" src="./assets/trophy-De3c19hX.webp" alt="Рекорд" data-en-alt="Best distance" /><span id="outcome"></span>
           </div>
           <div class="summary earnings">
-            <svg class="coin" role="img" aria-label="Монеты за заезд" data-en-label="Coins this run"><use href="#i-coin" /></svg>
-            <span><strong id="earned">+0</strong></span>
+            <span>
+              <svg class="coin" role="img" aria-label="Монеты за заезд" data-en-label="Coins this run"><use href="#i-coin" /></svg>
+              <strong id="earned">+0</strong>
+            </span>
             <span><span data-en="Total">Всего</span> <strong id="balance">0</strong></span>
           </div>
           <button id="action" class="cta">
@@ -274,7 +286,7 @@
       </div>
       <dialog id="achievements" aria-labelledby="achievementTitle">
         <div class="goal-head">
-          <h2 id="achievementTitle" data-en="Achievements">Достижения</h2>
+          <h2 id="achievementTitle" data-en="Challenges">Испытания</h2>
           <div class="goal-wallet"><svg class="coin"><use href="#i-coin"/></svg><span id="goalBalance" aria-live="polite"></span></div>
           <button id="achievementsClose" class="icon" aria-label="Закрыть" data-en-label="Close">
             <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="3.5"/></svg>
@@ -352,6 +364,16 @@
       <div id="loading">
         <div class="range" aria-hidden="true"></div>
         <div class="load-status">
+          <div class="load-crew" aria-hidden="true">
+            <img src="./shop/blocky.webp" alt="" />
+            <img src="./shop/bear.webp" alt="" />
+            <img src="./shop/rider.webp" alt="" />
+            <img src="./shop/santa.webp" alt="" />
+            <img src="./shop/penguin.webp" alt="" />
+            <img src="./shop/yeti.webp" alt="" />
+            <img src="./shop/noob.webp" alt="" />
+            <img src="./shop/surfer.webp" alt="" />
+          </div>
           <div
             id="progress"
             role="progressbar"
@@ -360,7 +382,7 @@
             aria-valuemax="5"
             aria-valuenow="0"
           ></div>
-          <p id="message" role="status"></p>
+          <p id="message" role="status"><span data-en="Preparing the slope…">Подготавливаем склон…</span></p>
           <button id="reload" hidden><span data-en="Retry">Повторить</span></button>
         </div>
       </div>
